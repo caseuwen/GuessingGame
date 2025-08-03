@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "author" content = "Yuwen Chen">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title> Guessing game</title>
+    </head>
+    <body>
+        <h1>Guessing game</h1>
+        <script>
+            let playAgain = true;
+            while(playAgain){
+                const randomNum = Math.floor(Math.random() * 10) + 1;
+                let guess;
+                let guessCount = 0;
+                while(true){
+                    guess = prompt("Guess a number between 1 and 10.");
+                    if(guess === null){
+                        alert("Invalid input, Press f5 to start again.");
+                        break;
+                    }
+                    guess = parseInt(guess);
+                    guessCount++;
+                    if(guess < randomNum){
+                        alert("Your guess was too low, guess again.");
+                    }else if(guess > randomNum){
+                        alert("Your guess was too high, guess again.")
+                    }else if(guess === randomNum){
+                        alert("You guessed it in" + guessCount + "guesses.");
+                        break;
+                    }
+                    if(!playAgain){
+                        break;
+                    }
+                    let again = prompt("Would you like to play again? Yes or No");
+                    if (again === null || again.toLowerCase() !== "yes") {
+                        playAgain = false;
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
