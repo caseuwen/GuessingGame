@@ -4,10 +4,10 @@
         <meta charset="UTF-8">
         <meta name = "author" content = "Yuwen Chen">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <title> Guessing game</title>
+        <title> Guessing Game</title>
     </head>
     <body>
-        <h1>Guessing game</h1>
+        <h1>Guessing Game</h1>
         <script>
             let playAgain = true;
             while(playAgain){
@@ -18,6 +18,7 @@
                     guess = prompt("Guess a number between 1 and 10.");
                     if(guess === null){
                         alert("Invalid input, Press f5 to start again.");
+                        playAgain = false;
                         break;
                     }
                     guess = parseInt(guess);
@@ -27,16 +28,16 @@
                     }else if(guess > randomNum){
                         alert("Your guess was too high, guess again.")
                     }else if(guess === randomNum){
-                        alert("You guessed it in" + guessCount + "guesses.");
+                        alert("You guessed it in" + guessCount + " guesses.");
                         break;
                     }
-                    if(!playAgain){
-                        break;
-                    }
-                    let again = prompt("Would you like to play again? Yes or No");
-                    if (again === null || again.toLowerCase() !== "yes") {
-                        playAgain = false;
-                    }
+                }
+                if(!playAgain){
+                    break;
+                }
+                let again = prompt("Would you like to play again? Yes or No.");
+                if (again === null || again.toLowerCase() !== "yes") {
+                    playAgain = false;
                 }
             }
         </script>
